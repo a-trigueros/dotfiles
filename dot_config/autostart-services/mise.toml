@@ -9,6 +9,10 @@ run = "sh -c 'export OP_SERVICE_ACCOUNT_TOKEN=$(fnox get OP_SERVICE_ACCOUNT_TOKE
 ready_port = 16000
 boot_start = true
 
+[daemons.greyproxy]
+run = "greyproxy serve"
+ready_http = { url = "http://127.0.0.1:43080", timeout = "30s" }
+
 # [daemons.agentgateway]
 # run = "sh -c 'export OP_SERVICE_ACCOUNT_TOKEN=$(fnox get OP_SERVICE_ACCOUNT_TOKEN) && fnox exec -- agentgateway -f $HOME/.config/agentgateway/config.yaml'"
 # ready_port = 16000
