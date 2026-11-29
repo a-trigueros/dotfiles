@@ -89,7 +89,7 @@ echo "[ok] opencode bifrost-vk file"
 PI_KEY="$(op read 'op://Alex - Services/BIFROST_VKEY_PI/password')"
 mkdir -p "$HOME/.config/omp"
 printf '%s' "$PI_KEY" > "$HOME/.config/omp/bifrost-vk" && chmod 600 "$HOME/.config/omp/bifrost-vk"
-printf '%s' "$PI_KEY" > "$HOME/.config/omp/bifrost-vk" && chmod 600 "$HOME/.pi/agent/bifrost-vk"
+printf '%s' "$PI_KEY" > "$HOME/.pi/agent/bifrost-vk" && chmod 600 "$HOME/.pi/agent/bifrost-vk"
 echo "[ok] pi/omp bifrost-vk file"
 
 
