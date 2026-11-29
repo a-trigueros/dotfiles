@@ -1,0 +1,7 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "defaultModel": "bifrost/zai/glm-5.3-flash",
+  "packages": [
+    "npm:pi-vim"
+  ]
+}
