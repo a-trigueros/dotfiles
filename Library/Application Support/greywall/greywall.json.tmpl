@@ -1,0 +1,48 @@
+{
+  "network": {
+    "allowUnixSockets": [
+      "{{ .chezmoi.homeDir }}/.kiri/run/docker.sock"
+    ],
+    "allowLocalOutbound": true,
+    "allowLocalBinding": true
+  },
+  "filesystem": {
+    "defaultDenyRead": true,
+    "allowRead": [
+      "~/.local/share/mise",
+      "~/.config/mise",
+      "~/.gitconfig",
+      "~/.templateengine",
+      "~/.aspnet",
+      "~/Library/Caches/mise"
+    ],
+    "allowWrite": [
+      ".",
+      "/tmp",
+      "~/.nuget",
+      "~/.dotnet",
+      "~/.local/share/NuGet",
+      "~/.cache",
+      "~/Library/Caches/mise"
+    ],
+    "denyRead": [
+      "~/.ssh/id_*",
+      "~/.gnupg/**",
+      ".env",
+      ".env.*"
+    ],
+    "denyWrite": [
+      "~/.ssh",
+      "~/.bashrc",
+      "~/.zshrc",
+      "~/Library/Application Support/greywall"
+    ]
+  },
+  "command": {
+    "deny": [
+      "git push",
+      "git push --force",
+      "dotnet nuget push"
+    ]
+  }
+}
