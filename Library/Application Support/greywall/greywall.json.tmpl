@@ -1,7 +1,10 @@
 {
   "network": {
     "allowUnixSockets": [
-      "{{ .chezmoi.homeDir }}/.kiri/run/docker.sock"
+      "{{ .chezmoi.homeDir }}/.kiri/run/docker.sock",
+      "/private/tmp",
+      "/tmp",
+      "/private/var/folders"
     ],
     "allowLocalOutbound": true,
     "allowLocalBinding": true
@@ -14,12 +17,16 @@
       "~/.gitconfig",
       "~/.templateengine",
       "~/.aspnet",
-      "~/Library/Caches/mise"
+      "~/Library/Caches/mise",
+      "~/.nuget/packages",
+      "~/.nuget/NuGet/NuGet.Config",
+      "~/.local/share/NuGet",
+      "~/.dotnet"
     ],
     "allowWrite": [
       ".",
       "/tmp",
-      "~/.nuget",
+      "~/.nuget/packages",
       "~/.dotnet",
       "~/.local/share/NuGet",
       "~/.cache",
@@ -35,7 +42,8 @@
       "~/.ssh",
       "~/.bashrc",
       "~/.zshrc",
-      "~/Library/Application Support/greywall"
+      "~/Library/Application Support/greywall",
+      "~/.nuget/NuGet"
     ]
   },
   "command": {
