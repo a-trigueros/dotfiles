@@ -5,7 +5,10 @@ experimental = true
 namespace = "autostart-services"
 
 [daemons.bifrost]
-run = "sh -c 'export OP_SERVICE_ACCOUNT_TOKEN=$(fnox get OP_SERVICE_ACCOUNT_TOKEN) && fnox exec -- sh -c \"export ZAI_MCP_URL=https://api.z.ai/api/mcp/web_search/sse?Authorization=\\$ZAI_API_KEY && exec bifrost -port 16000\"'"
+# run = "sh -c 'export OP_SERVICE_ACCOUNT_TOKEN=$(fnox get OP_SERVICE_ACCOUNT_TOKEN) && fnox exec -- sh -c \"export ZAI_MCP_URL=https://api.z.ai/api/mcp/web_search/sse?Authorization=\\$Z_AI_API_KEY && exec bifrost -port 16000\"'"
+run = '''
+sh -c 'export OP_SERVICE_ACCOUNT_TOKEN=$(fnox get OP_SERVICE_ACCOUNT_TOKEN) && fnox exec -- sh -c "export Z_AI_BEARER=\"Bearer \$Z_AI_API_KEY\" && exec bifrost -port 16000"'
+'''
 ready_port = 16000
 boot_start = true
 
