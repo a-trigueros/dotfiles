@@ -112,10 +112,8 @@ MSBUILDDISABLENODEREUSE=1
 DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 {{ if eq .chezmoi.os "darwin" }}
-# DOCKER_HOST = 'unix://{{ .chezmoi.homeDir }}/.kiri/run/docker.sock'
-# TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = '{{ .chezmoi.homeDir }}/.kiri/run/docker.sock'
-DOCKER_HOST = 'unix:///Users/$USER/.local/share/containers/podman/machine/podman.sock'
-TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = "{{ "{{" }} exec(command='command -v podman >/dev/null 2>&1 && podman info --format {{ "{{" }}.Host.RemoteSocket.Path}} 2>/dev/null || echo /var/run/docker.sock', cache_key='podman-socket', cache_duration='1d') | replace(from='unix://', to='') }}"
+DOCKER_HOST = 'unix://{{ .chezmoi.homeDir }}/.kiri/run/docker.sock'
+TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = '{{ .chezmoi.homeDir }}/.kiri/run/docker.sock'
 TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=true
 
 SSH_AUTH_SOCK = '~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock'
