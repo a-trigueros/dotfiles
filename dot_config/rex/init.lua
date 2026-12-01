@@ -9,6 +9,8 @@
 --                                 resize mode is sticky: h/l width, j/k height,
 --                                 exits on enter or escape.
 --   rex docs, reference/mac-actions  names of every action of the Rex for Mac client.
+--   rex docs, customize/keyboard-shortcuts  keys follow the keyboard layout; [DigitN]
+--                                 names a physical key regardless of layout.
 -- Herdr concepts map to Rex as: workspace ~= session, tab ~= tab,
 -- pane ~= pane, agent ~= the process occupying a pane.
 -- Herdr's keymap already follows the tmux-style ctrl+b prefix, so it replaces the
@@ -33,8 +35,10 @@ rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+b>tab", "pane.focus_next")
 rex.bind("ctrl+b>shift+tab", "pane.focus_previous")
 
--- close_pane, zoom, rename_pane
-rex.bind("ctrl+b>x", "pane.close")
+-- close_pane, zoom, rename_pane. Herdr had close_pane on prefix+x; the owner moved
+-- prefix+x to close_tab (see Tabs), so close_pane takes prefix+shift+x, the key
+-- close_tab vacated, to stay reachable.
+rex.bind("ctrl+b>shift+x", "pane.close")
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>shift+p", "pane.rename")
 
@@ -60,13 +64,19 @@ rex.bind("ctrl+b>shift+w", "session.rename")
 rex.bind("ctrl+b>c", "client.tab.new")          -- new_tab
 rex.bind("ctrl+b>n", "client.tab.next")         -- next_tab
 rex.bind("ctrl+b>p", "client.tab.previous")     -- previous_tab
-rex.bind("ctrl+b>shift+x", "client.tab.close")  -- close_tab
+rex.bind("ctrl+b>x", "client.tab.close")        -- close_tab (owner's choice: lowercase x)
 rex.bind("ctrl+b>shift+t", "client.tab.rename") -- rename_tab
 
--- switch_tab = prefix+1..9
+-- switch_tab = prefix+1..9; owner's choice: prefix+0 goes to the 10th tab.
+-- Physical key names ([DigitN] = W3C KeyboardEvent.code): a plain key follows the
+-- keyboard layout, and this Mac uses AZERTY, where the digit row types & é " ' ( - è _
+-- unshifted and only types a digit with shift. "ctrl+b>1" there means a key that types
+-- "1" without shift, which does not exist, so the binding could never fire.
+-- [DigitN] alone matches the key without shift; owner's choice: shift only.
 for i = 1, 9 do
-	rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i })
+	rex.bind("ctrl+b>shift+[Digit" .. i .. "]", "client.tab.goto", { index = i })
 end
+rex.bind("ctrl+b>shift+[Digit0]", "client.tab.goto", { index = 10 })
 
 -- ---------------------------------------------------------------------------
 -- App and interface
