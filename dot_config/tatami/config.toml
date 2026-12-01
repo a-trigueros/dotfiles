@@ -1,0 +1,21 @@
+# Tatami — config user : ~/.config/tatami/config.toml
+# Portée de ~/.config/worktrunk/config.toml. Options complètes : README « Configuration ».
+
+# Les nouveaux workspaces sont colocalisés avec un worktree git : leur `.git`
+# rend les bookmarks jj visibles comme branches git pour les outils qui en
+# lisent (code-review-graph…). true = force, false = interdit, absent = jj
+# décide (il colocalise quand le workspace courant l'est). Un run peut
+# l'emporter : tt switch -c <nom> --colocate / --no-colocate.
+workspace-colocate = true
+
+# Où `tt switch -c <nom>` crée le workspace : ~/factory/<dépôt>/<nom>.
+# Variables : workspace, branch (même valeur à la création), repo ;
+# `sanitize` remplace `/` et `\` par `-` (feat/demo -> feat-demo).
+workspace-path = "~/factory/{{ repo }}/{{ workspace | sanitize }}"
+
+# Hook post-start (détaché) : copie les fichiers git-ignorés (.env, caches…)
+# du workspace hôte vers le workspace neuf.
+# Le binaire s'appelle `tatami` — `tt` est une fonction du shell, invisible
+# pour le `sh -c` des hooks.
+[post-start]
+copy-ignored = "tatami step copy-ignored"
