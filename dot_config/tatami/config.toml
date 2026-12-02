@@ -13,6 +13,7 @@ workspace-colocate = true
 # `sanitize` remplace `/` et `\` par `-` (feat/demo -> feat-demo).
 workspace-path = "~/factory/{{ repo }}/{{ workspace | sanitize }}"
 
+trash-retention = "2d"
 # Hook post-start (détaché) : copie les fichiers git-ignorés (.env, caches…)
 # du workspace hôte vers le workspace neuf.
 # Le binaire s'appelle `tatami` — `tt` est une fonction du shell, invisible
