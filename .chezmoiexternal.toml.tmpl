@@ -36,8 +36,7 @@ url = "git@github.com:a-trigueros/vaults.git"
 refreshPeriod = "1h"
 {{ end }}
 
-[".agents/skills"]
-type = "archive"
-url = "https://github.com/a-trigueros/my-skills/archive/refs/heads/main.zip"
-stripComponents = 1
+[".local/share/my-skills"]
+type = "git-repo"
+url = "https://github.com/a-trigueros/my-skills.git"
 refreshPeriod = "1h"
