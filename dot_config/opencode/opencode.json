@@ -80,6 +80,12 @@
             "context": 1048576,
             "output": 131072
           }
+        },
+        "zai/glm-5.4": {
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         }
       }
     }
