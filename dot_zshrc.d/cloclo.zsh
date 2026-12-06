@@ -29,7 +29,7 @@ cloclo() {
   # 127.0.0.1 et non localhost : Bifrost n'écoute qu'en IPv4, Node tenterait ::1 en premier
   export ANTHROPIC_BASE_URL="http://127.0.0.1:16000/anthropic"
   export ANTHROPIC_AUTH_TOKEN="$key"
-  export ANTHROPIC_DEFAULT_OPUS_MODEL="zai/glm-5.3"
+  export ANTHROPIC_DEFAULT_OPUS_MODEL="zai/glm-5.4"
   export ANTHROPIC_DEFAULT_SONNET_MODEL="zai/glm-5.3-flash"
   export ANTHROPIC_DEFAULT_HAIKU_MODEL="zai/glm-5.3-flash"
 
