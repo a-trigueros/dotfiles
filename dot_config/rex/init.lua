@@ -35,10 +35,11 @@ rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+b>tab", "pane.focus_next")
 rex.bind("ctrl+b>shift+tab", "pane.focus_previous")
 
--- close_pane, zoom, rename_pane. Herdr had close_pane on prefix+x; the owner moved
--- prefix+x to close_tab (see Tabs), so close_pane takes prefix+shift+x, the key
--- close_tab vacated, to stay reachable.
-rex.bind("ctrl+b>shift+x", "pane.close")
+-- pane.close refuses to close a window's last pane (tested: no-op);
+-- client.close cascades: focused pane, else the tab, else the window
+rex.bind("ctrl+b>x", "client.close")
+-- reopen the most recently closed pane; repeat to reopen earlier ones
+rex.bind("ctrl+b>u", "session.undo_close")
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>shift+p", "pane.rename")
 
@@ -61,10 +62,10 @@ rex.bind("ctrl+b>shift+w", "session.rename")
 -- Tabs
 -- ---------------------------------------------------------------------------
 
-rex.bind("ctrl+b>c", "client.tab.new")          -- new_tab
-rex.bind("ctrl+b>n", "client.tab.next")         -- next_tab
-rex.bind("ctrl+b>p", "client.tab.previous")     -- previous_tab
-rex.bind("ctrl+b>x", "client.tab.close")        -- close_tab (owner's choice: lowercase x)
+rex.bind("ctrl+b>c", "client.tab.new") -- new_tab
+rex.bind("ctrl+b>n", "client.tab.next") -- next_tab
+rex.bind("ctrl+b>p", "client.tab.previous") -- previous_tab
+rex.bind("ctrl+b>shift+x", "client.tab.close") -- close_tab
 rex.bind("ctrl+b>shift+t", "client.tab.rename") -- rename_tab
 
 -- switch_tab = prefix+1..9; owner's choice: prefix+0 goes to the 10th tab.
